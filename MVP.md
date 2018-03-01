@@ -75,7 +75,11 @@ public class ExampleView extends CustomStage implements View<ExamplePresenter> {
 
 Here we see the "instantiate" idea. In instantiate we could now load our .fxml file and throw an InstantiationException, if we could not load it. Also, we hold an refference to to Presenter-interface for this view. It is important to note, that we take the interface, not the concrete instance for that in our constructor. We want to be able to interchange the view and presenter, without touching the other one.
 
-Here, you should have interactions defined in an custom interface (like IExamplePresenter), which defines what methods the ExamplePresenter has and inject this into the constructor. I simply use the instance of that presenter, which is a not so good idea, but it is just used as an example.
+Here, you should have interactions defined in an custom interface (like IExamplePresenter), which defines what methods the ExamplePresenter has and inject this into the constructor. Then you also would have to change the generic type to ```... implements View<IExamplePresenter>```. 
+
+This would be way better, as you now may change the Implementation of this IExamplePresenter, without needing to change the ExampleView (The Presenter same holds true for the Presenter later, but i am getting ahead of my self).
+
+I simply use the instance of that presenter (which is a not so good idea), but it is just used as an example.
 
 We set the width and height each to a random value between 200 and 600 (mathematically speaking: [200, 600]), so we later see the difference.
 
@@ -104,6 +108,8 @@ public class ExamplePresenter implements Presenter<ExampleView> {
 ```
 
 Here we see, how we get the cyclic dependency between our view and presenter. The Method <code>setView</code> is called by an default method, named <code>instantiate</code>, which calls instantiate on the view and than the setView method.
+
+Again, it would be wise to abstract the ExampleView through an interface, like IExampleView and inject his instead. This would allow us, to change the implementaion of this ExampleView (to now maybe use Swing or something like this), without the need to change this Presenter. Again, i am not doing this, so that this example is kept simple and easyer to understand.
 
 Now, this is an simple presenter. You would inject any Model into the Constructor here. The presenter is like a "proxy" between the view and model (which might be anything), to allow simple interchangability between different UI-APIs or models without touching the other end.
 
