@@ -4,8 +4,8 @@
    - collection (Coming soon)
    - command (Coming soon)
    - datatypes (Coming soon)
-   - mvp [https://github.com/ThorbenKuck/Keller/wiki/MVP]
-     - An Advanced JavaFX Example
+   - [mvp](https://github.com/ThorbenKuck/Keller/wiki/MVP)
+     - Advanced FX Example
    - pipe (Coming soon)
    - repository (Coming soon)
    - sync (Coming soon)
