@@ -35,7 +35,7 @@ public class MainApplication extends Application {
 }
 ```
 
-What we want to achieve here, is that we create a MainStage, consisting of the ExampleView. The ExampleView is just an Implementation of the View. We can tell our ViewController to open this Class as our main view (window).
+What we want to achieve here, is that we create a MainStage, consisting of the ExampleView, which is explained later. The ExampleView is just an Implementation of the View. We then can tell our ViewController to open any main view (window) and do not have to keep track over open windows and stuff.
 
 Before we take a look at our ExampleView,lets first define another class, that we need for our ExampleView, the <code>CustomStage</code>
 
