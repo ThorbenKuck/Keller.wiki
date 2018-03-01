@@ -48,16 +48,16 @@ This class implements the "Show" interface, which is used for opening and closin
 So, now lets look at our ExampleView:
 
 ```java
-public class ExampleView extends CustomStage implements View {
+public class ExampleView extends CustomStage implements View<ExamplePresenter> {
 
-    private Presenter<ExampleView> presenter;
+    private ExamplePresenter presenter;
 
-    public ExampleView(final Presenter<ExampleView> presenter) {
+    public ExampleView(final ExamplePresenter presenter) {
         this.presenter = presenter;
     }
 
     @Override
-    public Presenter getPresenter() {
+    public ExamplePresenter getPresenter() {
         return presenter;
     }
 
@@ -74,6 +74,8 @@ public class ExampleView extends CustomStage implements View {
 ```
 
 Here we see the "instantiate" idea. In instantiate we could now load our .fxml file and throw an InstantiationException, if we could not load it. Also, we hold an refference to to Presenter-interface for this view. It is important to note, that we take the interface, not the concrete instance for that in our constructor. We want to be able to interchange the view and presenter, without touching the other one.
+
+Here, you should have interactions defined in an custom interface (like IExamplePresenter), which defines what methods the ExamplePresenter has and inject this into the constructor. I simply use the instance of that presenter, which is a not so good idea, but it is just used as an example.
 
 We set the width and height each to a random value between 200 and 600 (mathematically speaking: [200, 600]), so we later see the difference.
 
