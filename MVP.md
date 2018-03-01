@@ -77,7 +77,7 @@ Here we see the "instantiate" idea. In instantiate we could now load our .fxml f
 
 Here, you should have interactions defined in an custom interface (like IExamplePresenter), which defines what methods the ExamplePresenter has and inject this into the constructor. Then you also would have to change the generic type to ```... implements View<IExamplePresenter>```. 
 
-This would be way better, as you now may change the Implementation of this IExamplePresenter, without needing to change the ExampleView (The Presenter same holds true for the Presenter later, but i am getting ahead of my self).
+This would be way better, as you now may change the Implementation of this IExamplePresenter, without needing to change the ExampleView (The same holds true for the Presenter later, but i am getting ahead of my self).
 
 I simply use the instance of that presenter (which is a not so good idea), but it is just used as an example.
 
