@@ -133,3 +133,92 @@ stateMachine.step();
 ```
 
 Calling `StateMachine#step` will finish the current StateTransition and continue to the next State.
+
+### Step 3, The Next State
+
+In this step, we want to provide the follow-state. This step is called either if you finished the StateTransition, or StateMachine#step was called.
+
+Our Application now wants to provide the follow-state. Since we used a timer as our StateTransition, we want to accomplish the following: Every 2 Seconds we want to automatically update the view.
+
+This can be done, by providing a fully cyclic, self refferencing state (i.e. the Next State is the Current State). This is done verry easy like this
+
+```java
+class Foo {
+
+    private Presenter presenter;
+    // some other atributes
+   
+    @StateAction
+    private void calculateAndDisplayCurrentAmount() {
+        presenter.setAmount(getCurrentAmount());
+        presenter.updateView();
+        // ...
+    }
+
+    @NextState
+    private Object nextState() {
+        return this;
+    }
+
+    private void displayNextWindow() {
+        // ...
+    }
+
+    @StateTransitionFactory
+    private StateTransition transition() {
+        return StateTransition.openAsTimer(2, TimeUnit.SECONDS);
+    }
+
+    // some other method ..
+}
+```
+
+Whatever Method is annotated with @NextState will be requested to construct the next state, once the StateTransition is finished. In our example, we now would do the following:
+
+We calculate the current amount and display ist and tell the StateMachine to wait for 2 Seconds. After those 2 Seconds, the same Object will be set as the new state, which in fact means: We calculate the current amount and display ist and tell the StateMachine to wait for 2 Seconds. rins repeat.
+
+Of course we could provide anything here. Any Object with a Method, annotated with @StateAction would be suitable to be returned. In our example, let's actually return a Bar class, which would than instantly return a new Foo-instance as the next State. For that, let's create the Bar class
+
+```java
+class Bar {
+    @StateAction
+    public void action() {
+        someCalculations();
+    }
+
+    @NextState
+    public Object nextState() {
+        if(someCalculationsWhereSuccessful()) {
+            return new Foo();
+        } else {
+            return new ErrorFoo();
+        }
+    }
+}
+```
+
+This is again a bit vague, but this shows, that the you can provide any State and this might be because of whatever happend in the action (or in the meantime). ErrorFoo could look like this:
+
+```java
+class ErrorFoo {
+    @StateAction
+    public void diplayError() {
+        // Some error message will be displayed.
+    }
+}
+```
+
+With ErrorFoo not providing a nextState, the sequence would look like this:
+
+<pre>
+   Foo
+    |
+   Bar
+    |
+   / \
+  /   \
+Foo   ErrorFoo
+</pre>
+
+So, if anything goes well, we start in Foo, go to Bar after 2 Seconds and instantly back to Foo. But if the calculation in Bar where not correctly, we go from Bar to ErrorFoo instead.
+
