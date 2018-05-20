@@ -48,6 +48,18 @@ class DatabaseIntegrationTest {
 }
 ```
 
+## Use-cases
+
+### Disclaimer
+
+This is a difficult topic. If you believe that annotation boost readability, you do not need an explanation, in fact, i am wondering why you are even reading the use-case section ... Any ways, if you don't believe this, i will not be able to change your mind on an github wiki site. And i sure as hell don't want to! Don't use them. Some people find it more readable, some don't. So, if you want to use them, feel absolutly free to do in any way you want! If you don't, than also, feel absolutly free to do so! Anyways, i am going into detail now about potential use-cases.
+
+### Main
+
+If you are working on a project with multiple people, communication can be verry difficult. This might be a verry good reason to use annotations like @ApiLevel, @Asynchronous and @Synchronized. People see those annotations an can never make this unseen. They will know, that the @Synchronized class should not use Threads or ExecutorServices and that the internall class called <code>InternallyUsedOnlyNeverToBeMadePublicInterfaceImplementation</code>, which is annotated with @ApiLevel should not be exposed outside of the module they are working on. I found annotations to be more usefull than JavaDoc, because the only people that are realy reading the javadoc are those who can't change the internal code and still want to use the Application/Framework/API.
+
+A potential Use-Case for the annotation @Tested should be obvious. Some times, people cannot find tests (some times because they don't search), which leads to not needed toppics on the meeting agenda or to duplicated tests, which may lead to fights which one is better (mine is, period).    
+The other way around, the @Testing annotation used on Tests helps developers to fastly find and navigate to classes that are tested. In an single-unit-test-environment (every test tests exactly one class), this is not needed. But if you are developing integration-tests, than you sure as hell test more than one class. You can annotate the test itself to fastly display what classes are tested in detail. And if you are testing only one class in an integration test i can't help you. May good have mercy on your soul.
 
 ## Future sight
 
