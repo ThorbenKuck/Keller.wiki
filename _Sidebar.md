@@ -1,5 +1,6 @@
  - [keller-core](https://github.com/ThorbenKuck/Keller/wiki/keller-core)
    - [annotations](https://github.com/ThorbenKuck/Keller/wiki/Keller-Core-Annotations)
+   - [collections](https://github.com/ThorbenKuck/Keller/wiki/Keller-Core-Collection)
  - [keller-cache](https://github.com/ThorbenKuck/Keller/wiki/keller-cache)
  - [keller-comm](https://github.com/ThorbenKuck/Keller/wiki/keller-comm)
  - [keller-di](https://github.com/ThorbenKuck/Keller/wiki/keller-di)
