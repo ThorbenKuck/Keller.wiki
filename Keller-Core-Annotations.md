@@ -37,14 +37,14 @@ class Database {
 ```java
 @Testing(Database.class)
 class DatabaseTest {
-
+    // ...
 }
 ```
 
 ```java
 @Testing({Database.class, DatabaseConnector.class, ...})
 class DatabaseIntegrationTest {
-
+    // ...
 }
 ```
 
