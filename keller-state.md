@@ -39,10 +39,6 @@ class Foo {
         // ...
     }
 
-    private void displayNextWindow() {
-        // ...
-    }
-
     // some other method ..
 }
 ```
@@ -61,10 +57,6 @@ class Foo {
     private void calculateAndDisplayCurrentAmount() {
         presenter.setAmount(getCurrentAmount());
         presenter.updateView();
-        // ...
-    }
-
-    private void displayNextWindow() {
         // ...
     }
 
@@ -103,10 +95,6 @@ class Foo {
     private void calculateAndDisplayCurrentAmount() {
         presenter.setAmount(getCurrentAmount());
         presenter.updateView();
-        // ...
-    }
-
-    private void displayNextWindow() {
         // ...
     }
 
@@ -158,10 +146,6 @@ class Foo {
     @NextState
     private Object nextState() {
         return this;
-    }
-
-    private void displayNextWindow() {
-        // ...
     }
 
     @StateTransitionFactory
@@ -222,3 +206,56 @@ Foo   ErrorFoo
 
 So, if anything goes well, we start in Foo, go to Bar after 2 Seconds and instantly back to Foo. But if the calculation in Bar where not correctly, we go from Bar to ErrorFoo instead.
 
+### Step 4, The Tear Down
+
+This is more vague than anything else. The Tear Down is nothing i could associate with the provided example, but let's imagine, we would need to do something, if our Foo State is finished. Maybe hide the window. This would be extremely bad in terms of good front end design, but let's do it anyways. For Science!
+
+
+```java
+class Foo {
+
+    private Presenter presenter;
+    // some other atributes
+   
+    @StateAction
+    private void calculateAndDisplayCurrentAmount() {
+        presenter.showView();
+        presenter.setAmount(getCurrentAmount());
+        presenter.updateView();
+        // ...
+    }
+
+    @NextState
+    private Object nextState() {
+        return this;
+    }
+
+    @TearDown
+    private void hideCurrentWindow() {
+        presenter.closeView();
+    }
+
+    @StateTransitionFactory
+    private StateTransition transition() {
+        return StateTransition.openAsTimer(2, TimeUnit.SECONDS);
+    }
+
+    // some other method ..
+}
+```
+
+In the Method hideCurrentWindow, we tell the Presenter to close the view and to clean up after itself. Well, thats it. In our current example, the following would happen:
+
+1. We show the view, calculate the current Value, display it and update the view
+2. We stay for 2 Seconds and do nothing
+3. After 2 Seconds, the StateMachine would ask us, to create the next State, we return ourself as the next State
+4. The View would be closed
+5. go to 1.
+
+This would be extremely dumb, since effectively a windows opens for 2 Seconds with a number in it, than closes and reopens itself again. But this is just an example. Next up is dependency Management. We assumed that our methods do not need anything, but we want to change this now.
+
+## Dependency Management
+
+keller-state is founded on [keller-di](https://github.com/ThorbenKuck/Keller/wiki/keller-di), which means, that you can use any of the keller-di Annotatios in here. All Method-Arguments will be requested, instantiated and cached with keller-di. This looks like this:
+
+###
