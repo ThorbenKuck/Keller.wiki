@@ -256,6 +256,140 @@ This would be extremely dumb, since effectively a windows opens for 2 Seconds wi
 
 ## Dependency Management
 
-keller-state is founded on [keller-di](https://github.com/ThorbenKuck/Keller/wiki/keller-di), which means, that you can use any of the keller-di Annotatios in here. All Method-Arguments will be requested, instantiated and cached with keller-di. This looks like this:
+keller-state is founded on [keller-di](https://github.com/ThorbenKuck/Keller/wiki/keller-di), which means, that you can use any of the keller-di Annotatios in here. All Method-Arguments will be requested, instantiated and cached with keller-di. The dependencies are hereby managed by 2 Layers.
 
-###
+Before jumping into those, let's imagine a use for our application. Maybe, we want to calculate some Hash-Value and for that, we need a class called `Hasher`. We expect it in our StateAction method.
+
+```java
+class Foo {
+
+    private Presenter presenter;
+    // some other atributes
+   
+    @StateAction
+    private void calculateAndDisplayCurrentAmount(Hasher hasher) {
+        presenter.setAmount(hasher.nextValue());
+        presenter.updateView();
+        // ...
+    }
+
+    // some other method ..
+}
+```
+
+Basically, injecting dependencies work the following way:    
+Once the State is provided, that StateMachine tries to analyze the Class of the provided State, to find the needed Methods and translates those into an InteralState instances, which cache reflection data.    
+Once our Method should be executed, the StateMachine requests all required Parameters (here only the Hasher) from the [keller-di DependencyManager](https://github.com/ThorbenKuck/Keller/wiki/keller-di/DependencyManager). Now for the two Layers.
+
+### Layer 1, Preconstructed Dependencies
+
+If you have Preconstructed Dependencies, you win. This is way more efficient in terms of computatinal power. Preconstructed dependencies bypass a lot of reflection. No new Instances have to be created, which means, no Constructor analyzation, no recursive dependency construction, all in all little overhead (there still is some!). For that, let's imagine, our Hasher has to be singleton inside all States. We now provide a Preconstructed Dependecy in the following way:
+
+```java
+class Main {
+    public static void main(String[] args) {
+        final StateMachine stateMachine = StateMachine.create();
+        stateMachine.addStateDependency(new Hasher());
+        stateMachine.start(new Foo());
+    }
+}
+```
+
+If we where to execute this StateMachine, every StateMethod (@StateAction, @StateTransitionFactory, @NextState, @TearDown) that requires a Hasher instance would receive the provided hasher. So, in the following example, that @StateAction method would always receive the same Hasher.
+
+```java
+class Foo {
+
+    private Presenter presenter;
+    // some other atributes
+   
+    @StateAction
+    private void calculateAndDisplayCurrentAmount(Hasher hasher) {
+        presenter.setAmount(hasher.nextValue());
+        presenter.updateView();
+        // ...
+    }
+
+    @NextState
+    Object nextState() {
+        return this;
+    }
+
+    // some other method ..
+}
+```
+
+Even tho, in this example, we would create an infinite loop with no noticable delay.
+
+### Layer 2, On The Fly Construction
+
+Since keller-di provides us with a way of instantiating objects, if we have the need to always have a different Hasher (maybe a hasher creates its own salt), we could just let keller-di create the Hasher. For that, we actually just need to do nothing. Our Foo class would look the same and our Main class would look like this:
+
+```java
+class Main {
+    public static void main(String[] args) {
+        final StateMachine stateMachine = StateMachine.create();
+        stateMachine.start(new Foo());
+    }
+}
+```
+
+which is also the same (sorry for the trick). Now, where does the Hasher, required in the @StateAction Method come from? Simply put, it is constructed at runtime. Since keller-di does not generate code at compile time, this is an overhead. To counteract this, we could reduce the Overhead, by annotating the Hasher class with the @Cache annotation. This would kick off the keller-di instance-caching.
+
+```java
+@Cache
+class Hasher {
+    // .....
+}
+```
+
+However, the result would be, that the Hasher instance is created once and never updated, which might not be what you wanted.
+
+Of course you could use other keller-di annotations on such dependencies, for example:
+
+@RequireNew on StateDependencies (will always create the dependency, even if it is cached)
+
+```java
+class Foo {
+
+    private Presenter presenter;
+    // some other atributes
+   
+    @StateAction
+    private void calculateAndDisplayCurrentAmount(@RequireNew Hasher hasher) {
+        presenter.setAmount(hasher.nextValue());
+        presenter.updateView();
+        // ...
+    }
+
+    // some other method ..
+}
+```
+
+@Bind annotation, if you want to bind instances to specific types
+
+
+```java
+@Cache
+class Hasher implements @Bind SomeInterface {
+    // .....
+}
+```
+
+@Use to signal which constructor to us on construction of Dependencies
+
+
+```java
+class Hasher {
+    @Use
+    public Hasher() {
+        // ...
+    }
+
+    public Hahser(Salt salt) {
+        // ...
+    }
+}
+```
+
+And so on
