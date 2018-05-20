@@ -211,12 +211,12 @@ class ErrorFoo {
 With ErrorFoo not providing a nextState, the sequence would look like this:
 
 <pre>
-   Foo
-    |
-   Bar
-    |
-   / \
-  /   \
+---Foo
+|   |
+|  Bar
+|   |
+|  / \
+| /   \
 Foo   ErrorFoo
 </pre>
 
