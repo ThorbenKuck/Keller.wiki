@@ -4,7 +4,7 @@ Keller is designed modular, so you don't need to bloat your application.
 
 Keller currently consists of the following modules:
 
-1. [keller-core](https://github.com/ThorbenKuck/Keller/wiki/keller-core)    
+1. [keller-core](https://github.com/ThorbenKuck/Keller/wiki/keller-core)[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.thorbenkuck/keller-core/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.thorbenkuck/keller-core)       
    This module holds multiple bases for working on and with Keller. It expands on the Collections provided by Java, provides annotations, Pipelines, ..
 2. [keller-cache](https://github.com/ThorbenKuck/Keller/wiki/keller-cache)     
    This module provides a simple, observable, low-level cache.
