@@ -12,7 +12,7 @@ Keller currently consists of the following modules:
    A simple implementation of the Command-Pattern. Commands are queued within an Enforcer for execution.
 4. [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.thorbenkuck/keller-di/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.thorbenkuck/keller-di)[keller-di](https://github.com/ThorbenKuck/Keller/wiki/keller-di)     
    Not a DI module! keller-di provides an annotation-driven (which are querried at runtime, so no code-generation) di-management
-5. [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.thorbenkuck/keller-event/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.thorbenkuck/keller-event)[keller-event](https://github.com/ThorbenKuck/Keller/wiki/keller-event)     
+5. [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.thorbenkuck/keller-events/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.thorbenkuck/keller-events)[keller-event](https://github.com/ThorbenKuck/Keller/wiki/keller-event)     
    google.guava.EventBus 2.0. This EventBus is abstracted through the strategy pattern, which means the dispatching process can be done however you like
 6. [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.thorbenkuck/keller-mvp/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.thorbenkuck/keller-mvp)[keller-mvp](https://github.com/ThorbenKuck/Keller/wiki/keller-mvp)     
    Harder to understand, keller-mvp provides a base for using the Model-View-Presenter Pattern with whatever UI-API.
