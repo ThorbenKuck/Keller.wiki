@@ -319,7 +319,17 @@ public class StateB implements Statelike {
 }
 ```
 
-So, after the StateTransition#finish method is called, we release the main Thread, which will block untill the keller-state-worker Thread will have created and injected the next State.
+So, after the StateTransition#finish method is called, we release the main Thread, which will block untill the keller-state-worker Thread will have created and injected the next State. This is the output:
+
+```shell
+montag
+DIENSTAG
+MITTWOCH
+donnerstag
+FREITAG
+SAMSTAG
+sonntag
+```
 
 ### Step 4, Finishing Touch
 
